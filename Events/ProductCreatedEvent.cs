@@ -4,7 +4,7 @@ namespace catalog_api.Events;
 
 [EntityName("product.created")]
 public record ProductCreatedEvent(
-    int Id,
+    Guid Id,
     string Name,
     string? Description,
     decimal Price

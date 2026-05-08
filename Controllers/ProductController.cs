@@ -24,7 +24,7 @@ public class ProductController(AppDbContext context, IMapper mapper, IPublishEnd
     }
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> Get(int id)
+    public async Task<IActionResult> Get(Guid id)
     {
         var product = await _context.Products.FindAsync(id);
         return product is null ? NotFound() : Ok(product);
@@ -48,7 +48,7 @@ public class ProductController(AppDbContext context, IMapper mapper, IPublishEnd
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(int id, [FromBody] ProductDto productDto)
+    public async Task<IActionResult> Update(Guid id, [FromBody] ProductDto productDto)
     {
         var product = await _context.Products.FindAsync(id);
         if (product is null) return NotFound();
@@ -59,7 +59,7 @@ public class ProductController(AppDbContext context, IMapper mapper, IPublishEnd
     }
 
     [HttpPatch("{id}")]
-    public async Task<IActionResult> UpdatePartially(int id, [FromBody] ProductPartialUpdateDto productPartialUpdateDto)
+    public async Task<IActionResult> UpdatePartially(Guid id, [FromBody] ProductPartialUpdateDto productPartialUpdateDto)
     {
         var product = await _context.Products.FindAsync(id);
         if (product is null) return NotFound();
@@ -70,7 +70,7 @@ public class ProductController(AppDbContext context, IMapper mapper, IPublishEnd
     }
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(Guid id)
     {
         var product = await _context.Products.FindAsync(id);
 

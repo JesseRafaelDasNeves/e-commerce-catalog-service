@@ -29,6 +29,7 @@ builder.Services.AddMassTransit(x =>
             h.Password(rabbitMqSettings["Password"] ?? "guest");
         });
 
+        cfg.UseRawJsonSerializer();
         cfg.ConfigureEndpoints(context);
     });
 });

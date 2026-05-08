@@ -11,6 +11,6 @@ namespace catalog_api.Dtos
         [MaxLength(500)]
         public string? Description { get; set; }
 
-        public decimal? Price { get; set; }
+        public long? Price { get; set; }
     }
 }
