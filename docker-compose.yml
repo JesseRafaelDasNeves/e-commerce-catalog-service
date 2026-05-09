@@ -1,9 +1,10 @@
+name: ecommerce
 version: "3.9"
 
 services:
-  postgresbd:
+  postgres_catalog_service:
     image: postgres:18.1
-    container_name: pg_catalog_api
+    container_name: pg_ecommerce_catalog_service
     environment:
       POSTGRES_PASSWORD: 123456
       POSTGRES_USER: web-app
@@ -11,33 +12,13 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - catalog_db:/var/lib/postgresql
-    networks:
-      - catalog-network
+      - postgrebd_catalog_service:/var/lib/postgresql
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U web-app -d catalog" ]
       interval: 10s
       timeout: 5s
       retries: 5
-    # networks:
-    #   - catalog-network
-
-  rabbitmq:
-    image: rabbitmq:4.0-management
-    container_name: rabbitmq_catalog
-    ports:
-      - "5672:5672"
-      - "15672:15672"
-    environment:
-      RABBITMQ_DEFAULT_USER: guest
-      RABBITMQ_DEFAULT_PASS: guest
-    networks:
-      - catalog-network
 
 volumes:
-  catalog_db:
+  postgrebd_catalog_service:
     external: false
-
-networks:
-  catalog-network:
-    driver: bridge
