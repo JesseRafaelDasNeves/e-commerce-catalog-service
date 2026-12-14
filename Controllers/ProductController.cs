@@ -36,13 +36,7 @@ public class ProductController(AppDbContext context, IMapper mapper, IPublishEnd
         var product = _mapper.Map<Product>(productDto);
         _context.Products.Add(product);
         await _context.SaveChangesAsync();
-
-        await _publishEndpoint.Publish(new ProductCreatedEvent(
-            product.Id,
-            product.Name,
-            product.Description,
-            product.Price
-        ));
+        await _publishEndpoint.Publish(_mapper.Map<ProductCreatedEvent>(product));
 
         return CreatedAtAction(nameof(Get), new { id = product.Id }, product);
     }
